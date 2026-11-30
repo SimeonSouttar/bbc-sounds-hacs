@@ -23,6 +23,11 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 
+# Stations are HLS audio. Media players that only list audio when browsing
+# (ESPHome, for one, keeps items whose content type starts with "audio/")
+# hide anything typed as plain "music", so give the stream's audio MIME type.
+STATION_CONTENT_TYPE = "audio/mpegurl"
+
 
 async def async_get_media_source(hass: HomeAssistant) -> BBCSoundsMediaSource:
     """Set up BBC Sounds media source."""
@@ -209,7 +214,7 @@ class BBCSoundsMediaSource(MediaSource):
                         domain=DOMAIN,
                         identifier=f"live/{station.id}",
                         media_class=MediaClass.CHANNEL,
-                        media_content_type=MediaType.MUSIC,
+                        media_content_type=STATION_CONTENT_TYPE,
                         title=name,
                         can_play=True,
                         can_expand=False,
@@ -251,7 +256,7 @@ class BBCSoundsMediaSource(MediaSource):
                 domain=DOMAIN,
                 identifier=f"live/{pid}",
                 media_class=MediaClass.CHANNEL,
-                media_content_type=MediaType.MUSIC,
+                media_content_type=STATION_CONTENT_TYPE,
                 title=name,
                 can_play=True,
                 can_expand=False,
